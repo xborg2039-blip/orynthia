@@ -4,102 +4,290 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ORYNTHIA | Every world hides a secret</title>
+<meta name="theme-color" content="#090811">
+<title>ORYNTHIA — Every World Hides a Secret</title>
+
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: #080914;
-  color: #f5f3ff;
-  font-family: Arial, sans-serif;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090811;color:#eeeaf8;
+ font-family:Arial,sans-serif;
 }
-header {
-  padding: 22px;
-  display: flex;
-  justify-content: space-between;
-  border-bottom: 1px solid #252542;
+header{
+ padding:20px;display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #29243c;
+ position:sticky;top:0;background:#0c0a15;z-index:5;
 }
-.logo { color: #a99aff; font-weight: bold; letter-spacing: 4px; }
-nav a { color: white; text-decoration: none; margin-left: 14px; }
-.hero {
-  text-align: center;
-  padding: 85px 20px;
-  background: radial-gradient(ellipse, #282052, #080914 70%);
+.logo{font-size:25px;font-weight:900;letter-spacing:3px;color:#b99aff}
+.logo span{color:#f1c76a}
+button{
+ border:0;border-radius:10px;padding:12px 17px;
+ background:#7650c8;color:white;font-weight:bold;
+ cursor:pointer;font-size:14px;
 }
-.eye { font-size: 65px; color: #b4a0ff; }
-h1 { font-size: 42px; letter-spacing: 7px; }
-.tagline { color: #aaa4c8; }
-.button {
-  display: inline-block;
-  background: #8065e9;
-  color: white;
-  padding: 14px 28px;
-  border-radius: 7px;
-  text-decoration: none;
-  margin-top: 20px;
+button:active{transform:scale(.97)}
+.secondary{background:#272236}
+.hero{
+ padding:55px 22px 35px;text-align:center;
+ background:radial-gradient(ellipse at top,#38205c,#090811 70%);
 }
-section { padding: 35px 22px; }
-.games {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 16px;
+.hero h1{font-size:39px;margin:5px;color:#fff}
+.hero p{color:#bcb3d1;line-height:1.6}
+.tag{color:#d4adff;letter-spacing:4px;font-size:11px}
+.coins{
+ display:inline-block;background:#20192d;
+ border:1px solid #60458b;padding:12px 20px;
+ border-radius:30px;margin:15px;color:#f6d47b;
 }
-.game {
-  background: #15162a;
-  padding: 25px;
-  border: 1px solid #343052;
-  border-radius: 12px;
+section{padding:22px;max-width:1000px;margin:auto}
+.section-title{font-size:21px;margin-bottom:17px}
+.games{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;
 }
-.game p { color: #aaa4c8; }
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #888;
-  border-top: 1px solid #252542;
+.game{
+ background:#171421;border:1px solid #332b45;
+ border-radius:15px;overflow:hidden;
 }
+.art{
+ height:115px;display:flex;align-items:center;
+ justify-content:center;font-size:52px;
+ background:linear-gradient(135deg,#362052,#11101d);
+}
+.game-info{padding:13px}
+.game-info h3{margin:0 0 7px;font-size:15px}
+.game-info p{font-size:12px;color:#a8a0b9;margin:0 0 12px}
+.game-info button{width:100%}
+.panel{
+ background:#15121f;border:1px solid #30283f;
+ padding:18px;border-radius:14px;margin-bottom:15px;
+}
+.panel p{color:#bcb3d1;font-size:14px;line-height:1.5}
+.slot{
+ text-align:center;padding:20px 8px;
+ background:#0d0a16;border-radius:12px;
+ margin:15px 0;border:1px solid #4c3769;
+}
+.reels{font-size:39px;letter-spacing:5px;margin:15px 0}
+.slot button{margin:5px}
+input{
+ width:100%;padding:13px;border-radius:9px;
+ background:#0d0a16;color:white;border:1px solid #55446d;
+ margin:10px 0;font-size:15px;
+}
+.rank{
+ display:flex;justify-content:space-between;
+ padding:13px 3px;border-bottom:1px solid #30283f;
+ font-size:14px;
+}
+footer{
+ text-align:center;padding:30px;color:#817991;
+ font-size:12px;border-top:1px solid #29243c;
+}
+.hidden{display:none}
+.notice{font-size:11px;color:#a59bb5}
 </style>
 </head>
+
 <body>
+
 <header>
-  <div class="logo">ORYNTHIA</div>
-  <nav><a href="#games">Games</a><a href="#about">About</a></nav>
+ <div class="logo">ORYN<span>TH</span>IA</div>
+ <button class="secondary" onclick="showProfile()">PROFILE ☻</button>
 </header>
 
 <div class="hero">
-  <div class="eye">◉</div>
-  <h1>ORYNTHIA</h1>
-  <p class="tagline">Every world hides a secret.</p>
-  <a class="button" href="#games">Explore Worlds</a>
+ <div class="tag">ENTER THE UNKNOWN</div>
+ <h1>Every World<br>Hides a Secret.</h1>
+ <p>Discover mysterious worlds.<br>Play, explore and make your legend.</p>
+ <div class="coins">✦ <span id="coinCount">1000</span> VIRTUAL COINS</div>
+ <br>
+ <button onclick="document.getElementById('lobby').scrollIntoView({behavior:'smooth'})">
+ EXPLORE WORLDS ↓
+ </button>
 </div>
 
-<section id="games">
-  <h2>Discover Your Next Adventure</h2>
-  <div class="games">
-    <div class="game">
-      <h3>🧩 Puzzle Realm</h3>
-      <p>Challenge your mind.</p>
-      <a class="button" href="https://play2048.co/">Play 2048</a>
-    </div>
-    <div class="game">
-      <h3>🐍 Arcade Zone</h3>
-      <p>Classic arcade fun.</p>
-      <a class="button" href="https://playsnake.org/">Play Snake</a>
-    </div>
-    <div class="game">
-      <h3>🌌 Mystery World</h3>
-      <p>More adventures coming soon.</p>
-    </div>
+<section id="lobby">
+ <div class="section-title">✦ The Game Lobby</div>
+ <div class="games">
+
+  <div class="game">
+   <div class="art">🎰</div>
+   <div class="game-info">
+    <h3>Fortune Vault</h3>
+    <p>Discover your luck in a mysterious vault.</p>
+    <button onclick="openGame('Fortune Vault')">PLAY NOW</button>
+   </div>
   </div>
+
+  <div class="game">
+   <div class="art">🌌</div>
+   <div class="game-info">
+    <h3>Void Spin</h3>
+    <p>Enter the darkness beyond the stars.</p>
+    <button onclick="openGame('Void Spin')">PLAY NOW</button>
+   </div>
+  </div>
+
+  <div class="game">
+   <div class="art">💎</div>
+   <div class="game-info">
+    <h3>Treasure Hunt</h3>
+    <p>Explore ancient treasures and forgotten worlds.</p>
+    <button onclick="openGame('Treasure Hunt')">COMING SOON</button>
+   </div>
+  </div>
+
+  <div class="game">
+   <div class="art">👁️</div>
+   <div class="game-info">
+    <h3>The Veil</h3>
+    <p>Something is watching from the other side.</p>
+    <button onclick="openGame('The Veil')">COMING SOON</button>
+   </div>
+  </div>
+
+ </div>
 </section>
 
-<section id="about">
-  <h2>Beyond Ordinary Gaming</h2>
-  <p>ORYNTHIA is a growing browser gaming destination.
-  Discover new worlds, challenge yourself and play.</p>
+<section id="gameArea" class="hidden">
+ <div class="panel">
+  <button class="secondary" onclick="closeGame()">← BACK</button>
+  <h2 id="gameTitle">Fortune Vault</h2>
+  <p>Play with virtual coins. No real money involved.</p>
+  <div class="slot">
+   <div class="notice">YOUR DESTINY AWAITS</div>
+   <div class="reels" id="reels">🍒 💎 ⭐</div>
+   <p id="gameMessage">Ready to explore?</p>
+   <button onclick="spin()">✦ SPIN — 25 COINS</button>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="section-title">🏆 Leaderboard</div>
+ <div class="panel" id="leaderboard">
+  <p>Start playing to create your local score.</p>
+ </div>
+ <p class="notice">Local demo leaderboard. Online rankings will be added in a later update.</p>
+</section>
+
+<section id="profile">
+ <div class="section-title">☻ Player Profile</div>
+ <div class="panel">
+  <h3 id="playerName">Anonymous Explorer</h3>
+  <p id="playerStats">Your journey begins here.</p>
+  <input id="nameInput" maxlength="18" placeholder="Choose your player name">
+  <button onclick="saveProfile()">SAVE PROFILE</button>
+  <button class="secondary" onclick="resetGame()">RESET DEMO DATA</button>
+ </div>
 </section>
 
 <footer>
-  © 2026 ORYNTHIA. Every world hides a secret.
+ <div class="logo">ORYNTHIA</div>
+ <p>EVERY WORLD HIDES A SECRET.</p>
+ <p>© 2026 ORYNTHIA. ALL RIGHTS RESERVED.</p>
+ <p>Free-play games. Virtual coins have no monetary value.</p>
 </footer>
+
+<script>
+let coins=Number(localStorage.getItem("oryCoins"))||1000;
+let score=Number(localStorage.getItem("oryScore"))||0;
+let player=localStorage.getItem("oryPlayer")||"Anonymous Explorer";
+let currentGame="Fortune Vault";
+
+function save(){
+ localStorage.setItem("oryCoins",coins);
+ localStorage.setItem("oryScore",score);
+ localStorage.setItem("oryPlayer",player);
+ update();
+}
+
+function update(){
+ document.getElementById("coinCount").textContent=coins;
+ document.getElementById("playerName").textContent=player;
+ document.getElementById("playerStats").textContent=
+ "Virtual coins: "+coins+" | Points earned: "+score;
+ document.getElementById("nameInput").value=
+ player==="Anonymous Explorer"?"":player;
+ renderBoard();
+}
+
+function showProfile(){
+ document.getElementById("profile").scrollIntoView({behavior:"smooth"});
+}
+
+function saveProfile(){
+ let name=document.getElementById("nameInput").value.trim();
+ if(!name){alert("Enter a player name first!");return}
+ player=name;
+ save();
+ alert("Welcome to ORYNTHIA, "+player+"!");
+}
+
+function openGame(name){
+ currentGame=name;
+ if(name==="Treasure Hunt"||name==="The Veil"){
+  alert("This world is still being developed!");
+  return;
+ }
+ document.getElementById("gameTitle").textContent=name;
+ document.getElementById("gameArea").classList.remove("hidden");
+ document.getElementById("gameArea").scrollIntoView({behavior:"smooth"});
+}
+
+function closeGame(){
+ document.getElementById("gameArea").classList.add("hidden");
+ document.getElementById("lobby").scrollIntoView({behavior:"smooth"});
+}
+
+function spin(){
+ if(coins<25){
+  document.getElementById("gameMessage").textContent="Not enough virtual coins!";
+  return;
+ }
+ coins-=25;
+ let symbols=["🍒","💎","⭐","🔮","👑","🍀"];
+ let a=symbols[Math.floor(Math.random()*symbols.length)];
+ let b=symbols[Math.floor(Math.random()*symbols.length)];
+ let c=symbols[Math.floor(Math.random()*symbols.length)];
+ document.getElementById("reels").textContent=a+" "+b+" "+c;
+ let reward=0;
+ if(a===b&&b===c)reward=150;
+ else if(a===b||b===c||a===c)reward=50;
+ coins+=reward;
+ score+=reward;
+ document.getElementById("gameMessage").textContent=
+ reward?"✨ You earned "+reward+" virtual points!":"No match this time. Explore again!";
+ save();
+}
+
+function renderBoard(){
+ let board=JSON.parse(localStorage.getItem("oryBoard")||"[]");
+ board=board.filter(x=>x.name!==player);
+ board.push({name:player,score:score});
+ board.sort((a,b)=>b.score-a.score);
+ board=board.slice(0,10);
+ localStorage.setItem("oryBoard",JSON.stringify(board));
+ document.getElementById("leaderboard").innerHTML=
+ board.map((x,i)=>'<div class="rank"><span>'+
+ (i+1)+'. '+escapeText(x.name)+'</span><b>'+x.score+' pts</b></div>').join("");
+}
+
+function escapeText(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;',
+ '"':'&quot;',"'":'&#39;'
+ })[c]);
+}
+
+function resetGame(){
+ if(!confirm("Reset your local demo progress?"))return;
+ coins=1000;score=0;player="Anonymous Explorer";
+ localStorage.removeItem("oryBoard");
+ save();
+}
+
+update();
+</script>
 </body>
 </html>
